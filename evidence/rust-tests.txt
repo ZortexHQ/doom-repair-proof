@@ -1,0 +1,11 @@
+test mobius_oprf::tests::test_doom_algebraic_invariants ... ok
+test mobius_oprf::tests::test_constant_time_psi_matches_fast_table ... ok
+test mobius_oprf::tests::test_fresh_rng_and_nums_seed_mixers ... ok
+test mobius_oprf::tests::test_mobius_oprf_secret_share_output ... ok
+test mobius_oprf::tests::test_mobius_oprf_correctness ... ok
+test mobius_oprf::tests::test_mobius_rejects_dabit_reuse ... ok
+test mobius_oprf::tests::test_mobius_rejects_forged_encoding ... ok
+test mobius_oprf::tests::test_mobius_rejects_random_nontorus ... ok
+test mobius_oprf::tests::test_mobius_rejects_tampered_dabit_open ... ok
+test mobius_oprf::tests::test_mobius_rejects_torus_pole_one ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 7.47s

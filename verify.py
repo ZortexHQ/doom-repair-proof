@@ -82,6 +82,16 @@ def verify_character_bounds(q, m, fixed, encoded, powers, log):
 def verify_rank_bounds():
     n = 256
     invertible_probability = prod(Fraction(2**i - 1, 2**i) for i in range(1, n + 1))
+    N = 2**n
+    acceptance = Fraction(0)
+    for j in range(4):
+        subspaces = prod((Fraction(N - 2**i, 2**j - 2**i) for i in range(j)), start=Fraction(1))
+        acceptance += (-1)**j * 2**(j*(j-1)//2) * subspaces / N**j
+    if acceptance != Fraction(2, 7) + Fraction(1, 3*N) + Fraction(8, 21*N**3):
+        raise ValueError("Compact sampler acceptance bound failed")
+    if 59649589127497217 * 5704689200685129054721 != 2**128 + 1:
+        raise ValueError("Torus order factors do not match")
+    print("PASS torus factor product and compact sampler acceptance bound")
     for rank, bits in [(212, 209), (213, 120), (214, 33)]:
         h = n - rank + 1
         subspaces = prod(Fraction(2**n - 2**i, 2**h - 2**i) for i in range(h))
@@ -90,10 +100,16 @@ def verify_rank_bounds():
         )
         if probability_bound >= Fraction(1, 2**bits):
             raise ValueError("Uniform-basis rank bound exceeded its stated probability")
-        print(f"PASS n={n}: probability of minimum rank below {rank} is less than 2^-{bits}")
+        if 2*h > 90 or probability_bound * invertible_probability / acceptance >= Fraction(1, 2**bits):
+            raise ValueError("Compact sampler rank bound failed")
+        print(f"PASS dense and compact n={n}: probability of minimum rank below {rank} is less than 2^-{bits}")
 
 
 if __name__ == "__main__":
-    for degree, polynomial in [(4, 0x11D), (6, 0x1053), (8, 0x1100B)]:
+    for degree, polynomial in [(3, 0x43), (4, 0x11D), (5, 0x409), (6, 0x1053), (8, 0x1100B)]:
         verify(degree, polynomial)
+    nonconstant_weights = {bin(x).count("1") for x in range(1, 63)}
+    if {w % 3 for w in nonconstant_weights if w % 2 == 0} != {1, 2}:
+        raise ValueError("Six-point residue check failed")
+    print("PASS even nonconstant six-bit weights have residues 1 and 2")
     verify_rank_bounds()
