@@ -40,7 +40,7 @@ At $q=2^{128}$, let $n=256$ and let $A_c$ be the binary matrix for multiplicatio
 
 For any $n$-coordinate permutation matrix $Q$, the map $G\mapsto A_cG-GQ$ is injective. To see this, suppose $A_cG=GQ$ and take a basis vector $e$ in a cycle of length $\ell$. Then $(A_c^\ell-I)Ge=0$. The minimal polynomial of $c$ is coprime to $X^\ell-1$: for $\ell<n$ this follows by degree, and $X^n-1=(X-1)^n$ in characteristic two. Bézout's identity makes $A_c^\ell-I$ invertible, so $Ge=0$ for each basis vector. Equal finite domain and codomain sizes give bijectivity.
 
-For $G$ uniform over all binary matrices, $A_cG-GQ$ is therefore uniform. The probability that it kills a fixed $h$-dimensional subspace is $2^{-nh}$, since the images of $h$ independent vectors specify $nh$ independent bits. Union-bound over all $h$-dimensional subspaces, all $q$ nonidentity values of $c$, and all $n!$ permutations. Conditioning on invertible $G$ divides this bound by at most the probability $p_n=\prod_{j=1}^n(1-2^{-j})$ of invertibility. Since $A_cG-GQ=G(G^{-1}A_cG-Q)$, a uniform random basis gives
+For $G$ uniform over all binary matrices, $A_cG-GQ$ is therefore uniform. The probability that it kills a fixed $h$-dimensional subspace is $2^{-nh}$, since the images of $h$ independent vectors specify $nh$ independent bits. Union-bound over all $h$-dimensional subspaces, all $q$ nonidentity values of $c$, and all $n!$ permutations. Conditioning on invertible $G$ increases the upper bound by a factor of at most $1/p_n$, where $p_n=\prod_{j=1}^n(1-2^{-j})$ is the probability of invertibility. Since $A_cG-GQ=G(G^{-1}A_cG-Q)$, a uniform random basis gives
 
 $$
 \Pr\left[\min_{c\in T\setminus\{1\},\ Q\text{ permutation}}\operatorname{rank}(G^{-1}A_cG-Q)\le n-h\right]
