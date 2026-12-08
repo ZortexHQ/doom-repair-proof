@@ -1,4 +1,4 @@
-name: Verify the norm-one encoding
+name: Verify DOOM repair proofs
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify the image and enumerate every unordered pair
+      - name: Check finite-field claims and exact rank bounds
         shell: bash
         run: |
           set -o pipefail
