@@ -1,0 +1,19 @@
+name: Verify the norm-one encoding
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  exhaustive-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the image and enumerate every unordered pair
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 verify.py | tee results.txt
+          cat results.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-field-results
+          path: results.txt
