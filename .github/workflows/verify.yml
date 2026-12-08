@@ -7,13 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check finite-field claims and exact rank bounds
+      - name: Verify mathematics, protocol identities and measurement records
         shell: bash
         run: |
           set -o pipefail
-          python3 verify.py | tee results.txt
+          { python3 verify.py && python3 protocol_checks.py && python3 benchmark_checks.py; } | tee results.txt
           cat results.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: finite-field-results
+          name: proof-and-benchmark-results
           path: results.txt

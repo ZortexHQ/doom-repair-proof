@@ -66,3 +66,19 @@ $$
 This lies in $F(x)$ and has two simple poles over the algebraic closure, neither over a finite $F$-rational point. For $b=0$ it takes the value zero at infinity. For $b\ne0$ it has a third simple pole there. A function of the form $u^2+u$ has even pole orders wherever it has a pole, so $z^2+z=R_b(x)$ defines a geometrically irreducible Artin–Schreier curve. Its smooth projective model has genus one for two simple poles and genus two for three simple poles, by the [Artin–Schreier genus formula](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/lower-bounds-on-the-maximal-number-of-rational-points-on-curves-over-finite-fields/F9CC36230910B12384D95C90CB8DFF4D).
 
 Above each finite $x\in F$, the number of rational points is $1+(-1)^{\operatorname{tr}_F(R_b(x))}$. Above infinity there are two rational points if $b=0$, since $z^2+z=0$ splits, and one if $b\ne0$, by total ramification at the simple pole. The [Hasse–Weil bound](https://klein.mit.edu/~drew/Definitions.html) on the point count now gives the two bounds. At $q=2^{128}$ the bound for $|S(a,b)|/q$ with $b\ne0$ is $2^{-62}$. This estimate concerns binary input and output masks of $E$.
+
+## Torus order and compact sampler
+
+At the protocol field size the cyclic norm-one group has order $2^{128}+1=59649589127497217\cdot5704689200685129054721$. The integer product is checked in CI. Primality of the two factors is the published factorization of the seventh Fermat number. [Morrison and Brillhart](https://doi.org/10.1090/S0002-9904-1971-12711-8)
+
+The compact sampler chooses 90 independent uniform field coefficients for the linearized polynomial $G(z)=\sum_{i=0}^{89}g_i z^{2^i}$ on the 256-dimensional binary field. Reject singular $G$ and use $G^{-1}$ for the mixer. This takes 2,880 bytes of coefficients, compared with 8,192 bytes for a dense binary matrix. Evaluation on up to 90 independent binary vectors is uniform because their Moore evaluation matrix has full row rank. For an $h$-dimensional candidate kernel $U$, the test in the rank proof uses only the restriction to $U+QU$, of dimension at most $2h$. For $h=43,44,45$ that distribution agrees with the dense case before conditioning.
+
+For $N=2^{256}$ and kernel dimension $d$, the truncated subspace sieve gives a lower bound on the indicator of invertibility:
+$$
+\mathbf 1_{d=0}\ \ge\ \sum_{j=0}^{3}(-1)^j2^{j(j-1)/2}{d\brack j}_2 .
+$$
+For $d=0$ the sum is one. For $d>0$ the Gaussian-binomial recurrence reduces the sum to $-64{d-1\brack3}_2$. By uniformity on each $j$-space, the expected number of such kernel subspaces is ${256\brack j}_2 N^{-j}$. Taking expectations yields $2/7+1/(3N)+8/(21N^3)$ as a lower bound on acceptance. Divide the previously derived **unconditioned** union bound by this lower bound. Exact arithmetic gives the same three stated rank thresholds after rejection sampling. These are setup probabilities over random coefficients.
+
+## Six-point observation
+
+Six binary vectors with XOR zero have even weight in each coordinate. The possible nonconstant weights are two and four, with different residues modulo three. One centering constant cannot cancel both. The original manuscript reports a projected rank of 82 out of 82 from 120 sampled torus six-tuples. This is a historical sample statistic. The elementary residue argument is general and the sample statistic has no universal-rank implication.
