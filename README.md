@@ -36,3 +36,8 @@ The finite-field run produces these results. The character columns give the larg
 | 256 | 256 | 32,896 | 8 | Outside the mask enumeration |
 
 The historical development workflow recorded six passes and one failure before this proof edition was created. The new implementation benchmark has its own run record below. [Benchmark provenance](BENCHMARKS.md#linux-run)
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE).
+
