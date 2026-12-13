@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite it as below."
+title: "DOOM: Removing Affine-Cube Structure from a Mixed-Moduli OPRF"
+version: 3.0.0
+date-released: 2026-12-13
+doi: 10.5281/zenodo.25163279
+url: "https://eprint.iacr.org/2026/3339"
+repository-code: "https://github.com/ZortexHQ/doom-repair-proof"
+license: MIT
+authors:
+  - family-names: Tsang
+    given-names: KwunHei
+    affiliation: "Zortex Research"
+  - family-names: Cao
+    given-names: Shujun
+    affiliation: "Zortex Research"
+  - family-names: Jia
+    given-names: Peilin
+    affiliation: "Zortex Research"
+  - family-names: Hua
+    given-names: Haizhou
+    affiliation: "Zortex Research"
+  - family-names: Ng
+    given-names: Sanchong
+    affiliation: "Zortex Research"
+  - family-names: Chen
+    given-names: Haoxuan
+    affiliation: "Zortex Research"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25163279
+    description: "Zenodo permanent archive (PDF + LaTeX source)"
+  - type: url
+    value: "https://eprint.iacr.org/2026/3339"
+    description: "IACR Cryptology ePrint Archive 2026/3339"
